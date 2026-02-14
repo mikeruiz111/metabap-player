@@ -1,0 +1,318 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Archivo+Black&family=Share+Tech+Mono&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* MRZ-2000Z Premium Industrial Theme
+   Metalabs AI Engine
+   Era: MPC 2000XL / SP-1200 / 90s Hardware
+   Dense. Mechanical. Built, not styled.
+*/
+
+@layer base {
+  :root {
+    /* Deep industrial palette */
+    --background: 0 0% 7%;
+    --foreground: 40 5% 70%;
+
+    --card: 0 0% 12%;
+    --card-foreground: 40 5% 70%;
+
+    --popover: 0 0% 12%;
+    --popover-foreground: 40 5% 70%;
+
+    /* Rich amber - hardware LED */
+    --primary: 32 95% 48%;
+    --primary-foreground: 0 0% 5%;
+
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 40 5% 60%;
+
+    --muted: 0 0% 14%;
+    --muted-foreground: 0 0% 38%;
+
+    /* Hardware grey */
+    --accent: 200 6% 45%;
+    --accent-foreground: 0 0% 8%;
+
+    /* Record red */
+    --destructive: 0 70% 45%;
+    --destructive-foreground: 40 5% 90%;
+
+    --border: 0 0% 18%;
+    --input: 0 0% 14%;
+    --ring: 32 95% 48%;
+
+    --radius: 2px;
+
+    --sidebar-background: 0 0% 10%;
+    --sidebar-foreground: 40 5% 70%;
+    --sidebar-primary: 32 95% 48%;
+    --sidebar-primary-foreground: 0 0% 5%;
+    --sidebar-accent: 0 0% 16%;
+    --sidebar-accent-foreground: 40 5% 70%;
+    --sidebar-border: 0 0% 18%;
+    --sidebar-ring: 32 95% 48%;
+  }
+
+  .dark {
+    --background: 0 0% 7%;
+    --foreground: 40 5% 70%;
+    --card: 0 0% 12%;
+    --card-foreground: 40 5% 70%;
+    --popover: 0 0% 12%;
+    --popover-foreground: 40 5% 70%;
+    --primary: 32 95% 48%;
+    --primary-foreground: 0 0% 5%;
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 40 5% 60%;
+    --muted: 0 0% 14%;
+    --muted-foreground: 0 0% 38%;
+    --accent: 200 6% 45%;
+    --accent-foreground: 0 0% 8%;
+    --destructive: 0 70% 45%;
+    --destructive-foreground: 40 5% 90%;
+    --border: 0 0% 18%;
+    --input: 0 0% 14%;
+    --ring: 32 95% 48%;
+    --sidebar-background: 0 0% 10%;
+    --sidebar-foreground: 40 5% 70%;
+    --sidebar-primary: 32 95% 48%;
+    --sidebar-primary-foreground: 0 0% 5%;
+    --sidebar-accent: 0 0% 16%;
+    --sidebar-accent-foreground: 40 5% 70%;
+    --sidebar-border: 0 0% 18%;
+    --sidebar-ring: 32 95% 48%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html, body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    overflow: hidden;
+    overscroll-behavior: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Prevent iOS bounce/rubber-band */
+  html {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+  }
+
+  body {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    touch-action: pan-x pan-y;
+  }
+
+  /* Full viewport app container */
+  #root {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100dvh;
+    overflow: hidden;
+    /* Safe area insets for notched devices */
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+}
+
+@layer components {
+  /* Industrial panel - machined metal look */
+  .hw-panel {
+    background: #1a1a1a;
+    border: 1px solid #252525;
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,0.03),
+      0 2px 8px rgba(0,0,0,0.6);
+  }
+
+  /* Recessed display area - LCD feel */
+  .hw-display {
+    background: #0a0a0a;
+    border: 1px solid #141414;
+    box-shadow:
+      inset 0 2px 6px rgba(0,0,0,0.8),
+      inset 0 0 0 1px rgba(0,0,0,0.3);
+  }
+
+  /* Hardware button - beveled industrial */
+  .hw-btn {
+    background: linear-gradient(180deg, #333 0%, #252525 50%, #1f1f1f 100%);
+    border: 1px solid #181818;
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,0.08),
+      inset 0 -1px 0 rgba(0,0,0,0.3),
+      0 2px 4px rgba(0,0,0,0.5);
+    color: #999;
+    font-family: 'IBM Plex Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .hw-btn:hover {
+    background: linear-gradient(180deg, #3a3a3a 0%, #2a2a2a 50%, #222 100%);
+    color: #bbb;
+  }
+
+  .hw-btn:active, .hw-btn-pressed {
+    background: linear-gradient(180deg, #1a1a1a 0%, #222 50%, #282828 100%);
+    box-shadow:
+      inset 0 2px 6px rgba(0,0,0,0.6),
+      0 1px 0 rgba(255,255,255,0.03);
+  }
+
+  /* LED indicators - hardware style */
+  .led {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #1a1a1a;
+    border: 1px solid #111;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.8);
+  }
+
+  .led-on-green {
+    background: radial-gradient(circle at 30% 30%, #5fdd5f, #22aa22);
+    box-shadow:
+      0 0 6px #22aa22,
+      0 0 12px rgba(34,170,34,0.4),
+      inset 0 -1px 2px rgba(0,0,0,0.3);
+    border-color: #1a6e1a;
+  }
+
+  .led-on-red {
+    background: radial-gradient(circle at 30% 30%, #ff6666, #cc2222);
+    box-shadow:
+      0 0 6px #cc2222,
+      0 0 12px rgba(204,34,34,0.4),
+      inset 0 -1px 2px rgba(0,0,0,0.3);
+    border-color: #881818;
+  }
+
+  .led-on-amber {
+    background: radial-gradient(circle at 30% 30%, #ffcc66, #e68a00);
+    box-shadow:
+      0 0 6px #e68a00,
+      0 0 12px rgba(230,138,0,0.4),
+      inset 0 -1px 2px rgba(0,0,0,0.3);
+    border-color: #995500;
+  }
+
+  /* MPC rubber pad - matte industrial */
+  .mpc-pad {
+    background: linear-gradient(180deg, #2a2a2a 0%, #1e1e1e 100%);
+    border: 1px solid #151515;
+    box-shadow:
+      inset 0 -2px 4px rgba(0,0,0,0.5),
+      inset 0 1px 0 rgba(255,255,255,0.04),
+      0 2px 4px rgba(0,0,0,0.4);
+  }
+
+  .mpc-pad-active {
+    background: linear-gradient(180deg, #252525 0%, #2a2a2a 100%);
+    box-shadow:
+      inset 0 2px 6px rgba(0,0,0,0.6),
+      0 0 12px rgba(230,138,0,0.25);
+  }
+
+  /* Grid step - MPC sequencer LCD style */
+  .grid-step {
+    background: #0c0c0c;
+    border: 1px solid #0a0a0a;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.5);
+  }
+
+  .grid-step-beat {
+    background: #111;
+    border: 1px solid #0c0c0c;
+  }
+
+  .grid-step-active {
+    background: linear-gradient(180deg, #e68a00 0%, #cc7700 100%);
+    border-color: #995500;
+    box-shadow:
+      0 0 4px rgba(230,138,0,0.6),
+      inset 0 1px 0 rgba(255,255,255,0.15);
+  }
+
+  /* Playhead column highlight */
+  .grid-step-playhead {
+    box-shadow:
+      inset 0 0 0 1px rgba(255,60,60,0.5),
+      0 0 8px rgba(255,60,60,0.3);
+  }
+
+  /* Rotary knob styling */
+  .rotary-knob {
+    background: linear-gradient(145deg, #2a2a2a, #1a1a1a);
+    border: 2px solid #111;
+    box-shadow:
+      0 4px 8px rgba(0,0,0,0.5),
+      inset 0 1px 0 rgba(255,255,255,0.05);
+  }
+
+  .rotary-knob-indicator {
+    background: linear-gradient(180deg, #e68a00, #cc7700);
+    box-shadow: 0 0 4px rgba(230,138,0,0.5);
+  }
+
+  /* Industrial label styling */
+  .hw-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #555;
+  }
+
+  .hw-label-bright {
+    color: #888;
+  }
+
+  /* Digital readout */
+  .hw-readout {
+    font-family: 'Share Tech Mono', monospace;
+    color: #e68a00;
+    text-shadow: 0 0 8px rgba(230,138,0,0.4);
+  }
+
+  /* Bar separator styling */
+  .bar-separator {
+    background: rgba(255,255,255,0.08);
+  }
+
+  .beat-separator {
+    background: rgba(255,255,255,0.03);
+  }
+
+  /* Sequencer step hover state - desktop only */
+  @media (hover: hover) and (pointer: fine) {
+    .sequencer-step:hover {
+      filter: brightness(1.3);
+      box-shadow: inset 0 0 0 1px rgba(230,138,0,0.4), 0 0 4px rgba(230,138,0,0.2) !important;
+    }
+  }
+
+  /* Pad button hover state - desktop only */
+  @media (hover: hover) and (pointer: fine) {
+    .pad-button:hover {
+      filter: brightness(1.1);
+      border-color: #222 !important;
+    }
+  }
+}

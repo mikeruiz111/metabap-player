@@ -1,0 +1,32 @@
+{
+  "id": "metabap-vol2",
+  "name": "Metabap Vol 2",
+  "displayNames": {
+    "kick": "Kick",
+    "snare": "Snare",
+    "rim": "Conga",
+    "hat": "Hat",
+    "openHat": "Bass D",
+    "bassG": "Bass A",
+    "bassD": "Bass E",
+    "hornG": "GTR 1",
+    "keyCmin7": "GTR 2",
+    "keyDmin7": "A min7",
+    "keyGmin7": "E min7",
+    "vocalChop": "D min7"
+  },
+  "tracks": {
+    "kick": "kick.wav",
+    "snare": "snare.wav",
+    "rim": "conga.wav",
+    "hat": "hat.wav",
+    "openHat": "bass_d.wav",
+    "bassG": "bass_a.wav",
+    "bassD": "bass_e.wav",
+    "hornG": "gtr_1.wav",
+    "keyCmin7": "gtr_2.wav",
+    "keyDmin7": "keys_a_min7.wav",
+    "keyGmin7": "keys_e_min7.wav",
+    "vocalChop": "keys_d_min7.wav"
+  }
+}

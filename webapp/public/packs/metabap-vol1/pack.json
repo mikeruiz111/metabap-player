@@ -1,0 +1,32 @@
+{
+  "id": "metabap-vol1",
+  "name": "Metabap Vol 1",
+  "displayNames": {
+    "kick": "Kick",
+    "snare": "Snare",
+    "rim": "Rim",
+    "hat": "Hat",
+    "openHat": "Open Hat",
+    "bassG": "Bass G",
+    "bassD": "Bass D",
+    "hornG": "Horn G",
+    "keyCmin7": "C min7",
+    "keyDmin7": "D min7",
+    "keyGmin7": "G min7",
+    "vocalChop": "Vocal"
+  },
+  "tracks": {
+    "kick": "kick.wav",
+    "snare": "snare.wav",
+    "rim": "rim.wav",
+    "hat": "hat.wav",
+    "openHat": "open_hat.wav",
+    "bassG": "bass_g.wav",
+    "bassD": "bass_d.wav",
+    "hornG": "horn_g.wav",
+    "keyCmin7": "key_c_min7.wav",
+    "keyDmin7": "key_d_min7.wav",
+    "keyGmin7": "key_g_min7.wav",
+    "vocalChop": "vocal_chop_g.wav"
+  }
+}
